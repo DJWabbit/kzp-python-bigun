@@ -8,7 +8,7 @@
 - **Рівень:** 2 (інженерний).
 - **Операційна система:** Windows 11 Home.
 - **Версія Python:** 3.12.10.
-- **Репозиторій:** https://github.com/DJWabbit/kzp-bigun, гілка `lab6`, тека `python/`.
+- **Репозиторій:** https://github.com/DJWabbit/kzp-python-bigun, гілка `lab6`.
 
 ## 2. Мета роботи
 
@@ -49,7 +49,7 @@ LMP-055-R,Лампа фари,9,150.00,АвтоПостач
 
 **Порожній вхід.** Файл лише із заголовком є коректним порожнім набором, порожній файл – помилкою заголовка. Порядок стовпців довільний, але кожен має бути рівно один раз.
 
-**Поріг.** `threshold = 10`; дефіцитною вважається позиція із залишком менше порогу. Ключ `--from-java` читає `../data/stock.csv` з Java-частини (стовпці `артикул,виробник,назва,ціна,кількість`) за тими самими правилами.
+**Поріг.** `threshold = 10`; дефіцитною вважається позиція із залишком менше порогу. Ключ `--from-java` читає `data/java_stock.csv` – копію CSV, експортованого Java-частиною з репозиторію `kzp-bigun` (стовпці `артикул,виробник,назва,ціна,кількість`) за тими самими правилами.
 
 ## 4. Структура модулів
 
@@ -215,7 +215,7 @@ with path.open("w", encoding="utf-8", newline="\n") as target:
 |---|---|
 | `python -m pytest` | 55 passed |
 | `ruff check .` | All checks passed |
-| `ruff format --check .` | 12 files already formatted (11 модулів і тестів та `README.md`) |
+| `ruff format --check .` | 19 files already formatted (11 модулів і тестів, `README.md`, `REPORT.md` і 6 файлів ролей `ai/`) |
 | `python -m build` | `kzp_lab06-0.1.0-py3-none-any.whl` і архів джерел |
 | запуск із `.venv-wheel` | звіт збігається з `reports/summary.txt` |
 
@@ -237,14 +237,14 @@ GitHub Actions для рівня 2 не налаштовувалися, тому
 
 | № GitHub Issue | Зміна | Перевірка |
 |---|---|---|
-| #29 | Читання CSV і `DataError` | `test_loader.py` |
-| #30 | Аналіз складу | `test_analysis.py` |
-| #31 | Звіт і CLI | `test_reporting.py` |
-| #32 | Читання CSV Java-частини | `test_convert.py` |
-| #33 | Тести pytest | 55 passed |
-| #34 | ruff, wheel і документація | ruff, build, `.venv-wheel` |
+| #2 | Читання CSV і `DataError` | `test_loader.py` |
+| #3 | Аналіз складу | `test_analysis.py` |
+| #4 | Звіт і CLI | `test_reporting.py` |
+| #5 | Читання CSV Java-частини | `test_convert.py` |
+| #6 | Тести pytest | 55 passed |
+| #7 | ruff, wheel і документація | ruff, build, `.venv-wheel` |
 
-Pull Request: https://github.com/DJWabbit/kzp-bigun/pull/35. В описі вказано Closes #29–#34 окремо для кожного Issue, тому після злиття в `main` GitHub закриє їх.
+Pull Request: https://github.com/DJWabbit/kzp-python-bigun/pull/1. В описі вказано Closes #2–#7 окремо для кожного Issue, тому після злиття в `main` GitHub закриє їх.
 
 ## 14. Академічна доброчесність
 
@@ -260,7 +260,7 @@ Pull Request: https://github.com/DJWabbit/kzp-bigun/pull/35. В описі вк�
 
 **Запити.** Встановити середовище; перевірити модулі автора; скласти план; реалізувати затверджений план; перевірити pytest, ruff і wheel.
 
-**Прийняті рекомендації:** окрема тека `python/`; `data/parts.csv` з англійським заголовком і читання `stock.csv` через `--from-java`; `--threshold`; виправлення дев'яти зауважень до модулів автора.
+**Прийняті рекомендації:** окремий репозиторій `kzp-python-bigun` для Python-робіт (за зауваженням викладача код перенесено з теки `python/` репозиторію `kzp-bigun`, щоб Java- і Python-код не жили в одній гілці); `data/parts.csv` з англійським заголовком і читання CSV Java-частини через `--from-java`; `--threshold`; виправлення дев'яти зауважень до модулів автора.
 
 **Відхилені пропозиції:** GitHub Actions.
 

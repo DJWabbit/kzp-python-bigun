@@ -2,9 +2,11 @@
 
 Python-пакет лабораторної роботи №6 (варіант №4). Програма читає CSV, перевіряє записи, відбирає дефіцитні позиції, будує множину виробників і вартість запасу за виробником та записує текстовий звіт.
 
+Репозиторій містить лише Python-роботи; Java-роботи (ЛР №1–5) зберігаються окремо в [DJWabbit/kzp-bigun](https://github.com/DJWabbit/kzp-bigun). Кожна робота виконується в окремій гілці й потрапляє до `main` через Pull Request.
+
 ## Вимоги
 
-Python 3.11 або новіший. Усі команди виконуються з теки `python/`.
+Python 3.11 або новіший. Усі команди виконуються з кореня репозиторію.
 
 ```powershell
 python -m venv .venv
@@ -18,7 +20,7 @@ python -m venv .venv
 ```powershell
 .venv\Scripts\python -m kzp_lab06.cli data\parts.csv reports\summary.txt
 .venv\Scripts\python -m kzp_lab06.cli data\parts.csv reports\summary.txt --threshold 5
-.venv\Scripts\python -m kzp_lab06.cli ..\data\stock.csv reports\java.txt --from-java
+.venv\Scripts\python -m kzp_lab06.cli data\java_stock.csv reports\java.txt --from-java
 ```
 
 Після встановлення пакета доступна команда `kzp-lab06` з тими самими аргументами.
@@ -51,7 +53,7 @@ FLT-014-R,"Фільтр, масляний",25,320.00,Мотор-Сервіс
 - Порядок стовпців довільний, кожен має бути рівно один раз.
 - Файл лише із заголовком — коректний порожній набір; порожній файл — помилка заголовка.
 - Помилка називає номер рядка файла та поле: `Рядок 7: поле price має бути числом`.
-- `--from-java` читає CSV, створений Java-частиною (`артикул,виробник,назва,ціна,кількість`), за тими самими правилами.
+- `--from-java` читає CSV, створений Java-частиною (`артикул,виробник,назва,ціна,кількість`), за тими самими правилами. Копія такого файла – [data/java_stock.csv](data/java_stock.csv).
 
 Приклад даних: [data/parts.csv](data/parts.csv), приклад звіту: [reports/summary.txt](reports/summary.txt).
 
