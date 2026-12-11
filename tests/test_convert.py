@@ -9,7 +9,7 @@ from kzp_lab06.convert import load_java_records
 from kzp_lab06.errors import DataError
 from kzp_lab06.loader import load_records
 
-JAVA_STOCK = Path(__file__).parent.parent.parent / "data" / "stock.csv"
+JAVA_STOCK = Path(__file__).parent.parent / "data" / "java_stock.csv"
 JAVA_HEADER = "артикул,виробник,назва,ціна,кількість\n"
 
 
