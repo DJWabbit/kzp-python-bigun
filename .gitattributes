@@ -1,0 +1,8 @@
+# Git зберігає текст із LF.
+* text=auto eol=lf
+
+# Двійкові файли не нормалізуються.
+*.png binary
+*.docx binary
+*.pdf binary
+*.whl binary
