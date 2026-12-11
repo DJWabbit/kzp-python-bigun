@@ -13,7 +13,7 @@ from .reporting import format_report, write_report
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
     """Розбирає аргументи командного рядка."""
     parser = argparse.ArgumentParser(
-        prog="kzp-lab06", description="Звіт про склад автозапчастин із CSV-файла."
+        prog="kzp-lab07", description="Звіт про склад автозапчастин із CSV-файла."
     )
     parser.add_argument("input", type=Path, help="вхідний CSV-файл")
     parser.add_argument("output", type=Path, help="файл звіту")
