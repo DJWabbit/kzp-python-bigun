@@ -6,7 +6,7 @@
 * **Варіант №4:** Склад автозапчастин
 * **Викладач:** Максим Олексів
 
-# kzp_lab06 — об'єктна модель складу автозапчастин
+# kzp_lab07 — об'єктна модель складу автозапчастин
 
 Python-пакет лабораторних робіт №6–7 (варіант №4). Програма перетворює рядки CSV на об'єкти автозапчастин, відбирає дефіцитні позиції, будує множину виробників, рахує вартість запасу за виробником і записує текстовий звіт.
 
@@ -26,12 +26,12 @@ python -m venv .venv
 ## Запуск
 
 ```powershell
-.venv\Scripts\python -m kzp_lab06.cli data\parts.csv reports\summary.txt
-.venv\Scripts\python -m kzp_lab06.cli data\parts.csv reports\summary.txt --threshold 5
-.venv\Scripts\python -m kzp_lab06.cli data\java_stock.csv reports\java.txt --from-java
+.venv\Scripts\python -m kzp_lab07.cli data\parts.csv reports\summary.txt
+.venv\Scripts\python -m kzp_lab07.cli data\parts.csv reports\summary.txt --threshold 5
+.venv\Scripts\python -m kzp_lab07.cli data\java_stock.csv reports\java.txt --from-java
 ```
 
-Після встановлення пакета доступна команда `kzp-lab06` з тими самими аргументами.
+Після встановлення пакета доступна команда `kzp-lab07` з тими самими аргументами.
 
 | Код | Значення |
 |---|---|
@@ -88,6 +88,8 @@ FLT-014-R,"Фільтр, масляний",25,320.00,Мотор-Сервіс
 
 ## Модулі
 
+Код пакета розміщено в `src/kzp_lab07/`, тести – у `tests/`.
+
 | Модуль | Призначення |
 |---|---|
 | `models.py` | класи, `Protocol` і `StockSummary` |
@@ -111,6 +113,6 @@ FLT-014-R,"Фільтр, масляний",25,320.00,Мотор-Сервіс
 
 ```powershell
 python -m venv .venv-wheel
-.venv-wheel\Scripts\python -m pip install --no-deps dist\kzp_lab06-0.2.0-py3-none-any.whl
-.venv-wheel\Scripts\python -m kzp_lab06.cli data\parts.csv reports\wheel-summary.txt
+.venv-wheel\Scripts\python -m pip install --no-deps dist\kzp_lab07-0.2.0-py3-none-any.whl
+.venv-wheel\Scripts\python -m kzp_lab07.cli data\parts.csv reports\wheel-summary.txt
 ```

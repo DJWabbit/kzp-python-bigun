@@ -8,7 +8,7 @@
 - **Рівень:** 2 (інженерний).
 - **Операційна система:** Windows 11 Home.
 - **Версія Python:** 3.12.10.
-- **Репозиторій:** https://github.com/DJWabbit/kzp-bigun, гілка `lab7`, тека `python/`.
+- **Репозиторій:** https://github.com/DJWabbit/kzp-python-bigun, гілка `lab7`, пакет `src/kzp_lab07`.
 
 Базовий клас – `Part`, підтипи – `OriginalPart` і `ReplacementPart`, спільна операція – `stock_value()` з коефіцієнтами 1.0 і 0.85, підсумок – вартість запасу (`StockSummary`). CSV-поля `article,name,quantity,price,manufacturer` і поріг дефіциту 10 збережено з лабораторної роботи №6.
 
@@ -174,7 +174,7 @@ CLI перевірено на успішний сценарій (код 0), по
 |---|---|
 | `data/parts.csv` | 13 рядків збігаються, додано рядок оціночної вартості 60113.50 |
 | `data/edge.csv` | 12 рядків збігаються, оціночна вартість 44438.85 |
-| `../data/stock.csv`, `--from-java` | 13 рядків збігаються, оціночна вартість 58966.00 |
+| `data/java_stock.csv`, `--from-java` | 13 рядків збігаються, оціночна вартість 58966.00 |
 | `data/empty.csv` | 7 рядків збігаються, оціночна вартість 0.00 |
 | `data/broken.csv` | однакове повідомлення та код 1 |
 
@@ -207,18 +207,18 @@ CLI перевірено на успішний сценарій (код 0), по
 |---|---|
 | `python -m pytest` | 88 passed |
 | `ruff check .` | All checks passed |
-| `ruff format --check .` | 15 files already formatted (14 модулів і тестів та `README.md`) |
-| `python -m build` | `kzp_lab06-0.2.0-py3-none-any.whl` і архів джерел |
+| `ruff format --check .` | 22 files already formatted (14 модулів і тестів, `README.md`, `REPORT.md` і 6 файлів ролей `ai/`) |
+| `python -m build` | `kzp_lab07-0.2.0-py3-none-any.whl` і архів джерел |
 | запуск із `.venv-wheel` | звіт збігається з `reports/summary.txt` |
 
 ```text
 python -m venv .venv-wheel
-.venv-wheel\Scripts\python -m pip install --no-deps dist\kzp_lab06-0.2.0-py3-none-any.whl
-.venv-wheel\Scripts\kzp-lab06 data\parts.csv reports\wheel-summary.txt
-.venv-wheel\Scripts\python -m kzp_lab06.cli ..\data\stock.csv reports\java.txt --from-java
+.venv-wheel\Scripts\python -m pip install --no-deps dist\kzp_lab07-0.2.0-py3-none-any.whl
+.venv-wheel\Scripts\kzp-lab07 data\parts.csv reports\wheel-summary.txt
+.venv-wheel\Scripts\python -m kzp_lab07.cli data\java_stock.csv reports\java.txt --from-java
 ```
 
-У чистому середовищі встановлено лише `kzp-lab06` 0.2.0 і `pip`. Wheel містить тільки модулі пакета. Сценарії з wheel: `parts.csv` – код 0, `--from-java` – код 0, `broken.csv` – код 1, CSV Java без ключа – код 1, без аргументів – код 2.
+У чистому середовищі встановлено лише `kzp-lab07` 0.2.0 і `pip`. Wheel містить тільки модулі пакета. Сценарії з wheel: `parts.csv` – код 0, `--from-java` – код 0, `broken.csv` – код 1, CSV Java без ключа – код 1, без аргументів – код 2.
 
 GitHub Actions для рівня 2 не налаштовувалися, тому CI-артефакту немає; перевірки виконано локально на Windows.
 
@@ -226,14 +226,14 @@ GitHub Actions для рівня 2 не налаштовувалися, тому
 
 | № GitHub Issue | Зміна | Перевірка |
 |---|---|---|
-| #36 | `Part`, властивості та setter-и | `test_models.py`, `test_edge_cases.py` |
-| #37 | `StockSummary` і analysis на об'єктах | `test_analysis.py` |
-| #38 | `OriginalPart`, `ReplacementPart`, `ValuablePart` | `test_models.py`, `test_analysis.py` |
-| #39 | loader, звіт, CLI і `--from-java` | `test_loader.py`, `test_reporting.py`, `test_convert.py` |
-| #40 | тести моделі, крайових даних і CLI | 88 passed |
-| #41 | README, REPORT, docstrings і wheel | ruff, build, `.venv-wheel` |
+| #8 | `Part`, властивості та setter-и | `test_models.py`, `test_edge_cases.py` |
+| #9 | `StockSummary` і analysis на об'єктах | `test_analysis.py` |
+| #10 | `OriginalPart`, `ReplacementPart`, `ValuablePart` | `test_models.py`, `test_analysis.py` |
+| #11 | loader, звіт, CLI і `--from-java` | `test_loader.py`, `test_reporting.py`, `test_convert.py` |
+| #12 | тести моделі, крайових даних і CLI | 88 passed |
+| #13 | README, REPORT, docstrings і wheel | ruff, build, `.venv-wheel` |
 
-Pull Request: https://github.com/DJWabbit/kzp-bigun/pull/42. В описі вказано Closes #36–#41 окремо для кожного Issue, тому після злиття в `main` GitHub закриє їх.
+Pull Request: https://github.com/DJWabbit/kzp-python-bigun/pull/14. В описі вказано Closes #8–#13 окремо для кожного Issue, тому після злиття в `main` GitHub закриє їх.
 
 ## 11. Академічна доброчесність
 
@@ -254,7 +254,7 @@ Pull Request: https://github.com/DJWabbit/kzp-bigun/pull/42. В описі вк�
 
 **Запити.** Перевірити модулі автора; скласти план; інтегрувати модель зі звітом, CLI і читанням CSV Java-частини; доповнити тести; перевірити pytest, ruff і wheel.
 
-**Прийняті рекомендації:** модулі автора першим комітом, виправлення – окремим; параметр `columns` замість дублювання розбору в `convert.py`; повідомлення про помилки як у ЛР №6; окремі файли крайових даних без зміни `parts.csv`; рядок оціночної вартості в кінці звіту; версія 0.2.0.
+**Прийняті рекомендації:** модулі автора першим комітом, виправлення – окремим; параметр `columns` замість дублювання розбору в `convert.py`; повідомлення про помилки як у ЛР №6; окремі файли крайових даних без зміни `parts.csv`; рядок оціночної вартості в кінці звіту; версія 0.2.0; за зауваженнями викладача Python-код перенесено в окремий репозиторій `kzp-python-bigun`, а пакет перейменовано з `kzp_lab06` на `kzp_lab07`.
 
 **Відхилені пропозиції:** GitHub Actions.
 
