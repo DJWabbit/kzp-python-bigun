@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from kzp_lab06.analysis import find_deficit_parts, summarize_stock
-from kzp_lab06.cli import main
-from kzp_lab06.loader import load_records
-from kzp_lab06.models import OriginalPart, Part, ReplacementPart
+from kzp_lab07.analysis import find_deficit_parts, summarize_stock
+from kzp_lab07.cli import main
+from kzp_lab07.loader import load_records
+from kzp_lab07.models import OriginalPart, Part, ReplacementPart
 
 DATA = Path(__file__).parent.parent / "data"
 

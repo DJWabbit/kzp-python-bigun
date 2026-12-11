@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from kzp_lab06.cli import main
-from kzp_lab06.loader import load_records
-from kzp_lab06.models import OriginalPart, ReplacementPart
-from kzp_lab06.reporting import format_report, write_report
+from kzp_lab07.cli import main
+from kzp_lab07.loader import load_records
+from kzp_lab07.models import OriginalPart, ReplacementPart
+from kzp_lab07.reporting import format_report, write_report
 
 PROJECT = Path(__file__).parent.parent
 SAMPLE = PROJECT / "data" / "parts.csv"

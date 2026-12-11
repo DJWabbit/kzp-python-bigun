@@ -2,14 +2,14 @@
 
 import pytest
 
-from kzp_lab06.analysis import (
+from kzp_lab07.analysis import (
     find_deficit_parts,
     stock_value_by_manufacturer,
     summarize_stock,
     unique_manufacturers,
     weighted_value_by_manufacturer,
 )
-from kzp_lab06.models import OriginalPart, Part, ReplacementPart
+from kzp_lab07.models import OriginalPart, Part, ReplacementPart
 
 RECORDS: list[Part] = [
     OriginalPart("BRK-001", "Деталь", 12, 1250.5, "АвтоПостач"),

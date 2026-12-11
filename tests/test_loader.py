@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from kzp_lab06.errors import DataError
-from kzp_lab06.loader import create_part, load_records
-from kzp_lab06.models import OriginalPart, Part, ReplacementPart
+from kzp_lab07.errors import DataError
+from kzp_lab07.loader import create_part, load_records
+from kzp_lab07.models import OriginalPart, Part, ReplacementPart
 
 HEADER = "article,name,quantity,price,manufacturer\n"
 

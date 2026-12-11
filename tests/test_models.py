@@ -3,8 +3,8 @@
 from dataclasses import FrozenInstanceError
 import pytest
 
-from kzp_lab06.analysis import stock_value_by_manufacturer, weighted_value_by_manufacturer
-from kzp_lab06.models import OriginalPart, ReplacementPart, StockSummary, ValuablePart
+from kzp_lab07.analysis import stock_value_by_manufacturer, weighted_value_by_manufacturer
+from kzp_lab07.models import OriginalPart, ReplacementPart, StockSummary, ValuablePart
 
 
 def test_part_properties_and_validation() -> None:
